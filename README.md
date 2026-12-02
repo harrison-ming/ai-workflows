@@ -28,7 +28,7 @@ Harrison Ming, 温哥华.
 
 加我微信交流:
 
-<!-- WECHAT_QR -->
+<img src="assets/wechat-qr.jpg" alt="微信二维码" width="240">
 
 ## License
 
