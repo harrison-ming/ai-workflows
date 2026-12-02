@@ -1,5 +1,8 @@
 # ai-workflows
 
+> 🤖 用 AI 助手安装: 让你的 AI 助手 (Claude Code, Codex, Cursor 等) 读 [AI-INSTALL.md](AI-INSTALL.md), 按里面的步骤检查, 询问并安装.
+> Using an AI assistant? Ask it to read [AI-INSTALL.md](AI-INSTALL.md) and follow it.
+
 这里收集视频里讲过的, 可以照着用的 AI 工作流. 每个工作流一个文件夹, 里面有方法说明, 可直接复制的规则和模板.
 
 ## 工作流列表
