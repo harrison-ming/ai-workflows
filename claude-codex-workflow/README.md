@@ -9,7 +9,7 @@
 | 文件 | 用途 |
 |---|---|
 | [commander-rules.md](commander-rules.md) | 总指挥规则, 可直接粘贴进规则文件 (中英两版) |
-| [templates/plan-template.md](templates/plan-template.md) | 计划文件模板: 阶段, 小任务, 验收标准, 已决定, 已作废, 进度日志 |
+| [templates/plan-template.md](templates/plan-template.md) | 计划文件模板: 阶段, 小任务, 验收标准, 已确定的, 已作废的方案及原因, 进度日志 |
 | [templates/handoff-form.md](templates/handoff-form.md) | 交接单模板: 每次派活或新开对话前先填 |
 | [templates/review-request.md](templates/review-request.md) | 挑错请求模板: 发给只读审核模型 |
 | [guides/domestic-models.md](guides/domestic-models.md) | 用国产模型或任意工具组合照着做 |

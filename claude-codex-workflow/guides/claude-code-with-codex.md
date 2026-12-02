@@ -9,8 +9,8 @@
 
 ## 搭建步骤
 
-1. **安装 bridge**: 按 [claude-codex-bridge](https://github.com/harrison-ming/claude-codex-bridge) 的 README 安装, 并确认 Claude Code 里能看到它提供的工具.
-2. **放总指挥规则**: 把 [commander-rules.md](../commander-rules.md) 的总指挥规则块粘贴进项目根目录的 `CLAUDE.md` (Claude Code 会读取它). 在规则里补一句: "派活一律通过 bridge 交给 Codex".
+1. **安装 bridge**: 按该仓库的 [AI-INSTALL.md](https://github.com/harrison-ming/claude-codex-bridge/blob/main/AI-INSTALL.md) (可以直接交给你的 AI 助手) 或 [README](https://github.com/harrison-ming/claude-codex-bridge) 安装, 并确认 Claude Code 里能看到它提供的工具.
+2. **放总指挥规则**: 把 [commander-rules.md](../commander-rules.md) 的总指挥规则块粘贴进项目根目录的 `CLAUDE.md` (Claude Code 会读取它). 在规则里补一句: "派活一律通过 MCP 服务 `<名字>` 的 `codex_execute` 交给 Codex, 只读分析用 `codex_analyze`; 名字以 `claude mcp list` 里显示的为准." 把 `<名字>` 换成你实际看到的服务名.
 3. **放执行者规则**: 把同一文件里的 [执行者规则](../commander-rules.md#执行者规则) 粘贴进项目根目录的 `AGENTS.md` (Codex 会读取它). 总指挥规则不要放进 `AGENTS.md`, 否则 Codex 可能按总指挥的身份行事, 不肯写代码.
 4. **放计划文件**: 复制 [plan-template.md](../templates/plan-template.md) 到 `docs/plan.md`, 填上你自己的阶段, 任务和验收标准. 有设计稿就放进项目.
 5. **填第一张交接单**: 复制 [handoff-form.md](../templates/handoff-form.md) 的空白模板到 `docs/handoff.md`, 填上第一个任务. 总指挥规则要求每次会话开始先读它, 文件不存在的话第一步就会卡住. 之后每个任务由总指挥更新这份文件.

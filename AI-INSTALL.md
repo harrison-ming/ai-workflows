@@ -48,8 +48,8 @@ All checks are read-only.
 | Which rules file each tool reads | Map known tools: Claude Code reads `CLAUDE.md` in the project root; Codex reads `AGENTS.md` in the project root. For any other tool, ASK the user where its custom instructions or project rules go | Each tool has a known rules location | If the user does not know, suggest they check the tool's documentation; do not guess a file name |
 | Current directory is the user's project root | `pwd` (on Windows PowerShell: `Get-Location`), then ASK the user to confirm | The user confirms this is the project root | Ask the user for the right directory and work there |
 | Git repository (recommended) | `git rev-parse --show-toplevel` | Prints the same directory as above | Not required. Recommend git so the user can review and undo changes; do not run `git init` unless the user asks |
-| Existing files | `ls CLAUDE.md AGENTS.md docs/plan.md docs/handoff.md` (on Windows PowerShell: `Test-Path` for each) | Shows which of these already exist | Missing files are fine; they will be created |
-| For path (a) only: bridge installed | `claude mcp list` | A server pointing at `claude-codex-bridge/dist/index.js` is listed as connected | Install the bridge first via its `AI-INSTALL.md` |
+| Existing files | `ls CLAUDE.md AGENTS.md docs/plan.md docs/handoff.md` (on Windows PowerShell: `Test-Path` for each) | Shows which of these already exist. "No such file" errors for missing ones are normal | Missing files are fine; they will be created |
+| For path (a) only: bridge installed | `claude mcp list` (note: it briefly starts each configured server to health-check it) | An entry whose command ends in `claude-codex-bridge/dist/index.js` is listed as connected. The server name may be anything; match on the path and note the name for section 3. A project-scoped entry may show "Pending approval" until the user starts `claude` in the project and accepts it | Install the bridge first via its `AI-INSTALL.md` |
 
 ## 2. ASK the user before changing anything
 
@@ -58,7 +58,8 @@ All checks are read-only.
 - **Existing files.** For each of `CLAUDE.md`, `AGENTS.md` (or the other tools' rules files), `docs/plan.md` and `docs/handoff.md` that already exists: merge (append a clearly marked section, see section 3) or skip? Never overwrite.
 - **Paths.** The rules assume `docs/plan.md` and `docs/handoff.md`. If the user wants other paths, use them and update the paths inside the copied rule blocks to match.
 - **Project facts for the plan.** Ask the user for: a one-line description of the project, target platforms, languages, design source (design files or prototype, if any), the stages and the small tasks in each stage with checkable acceptance criteria, decisions already made, and approaches already rejected. Do not invent any of this; leave a clearly marked `TODO (ask the user)` where the user has no answer yet.
-- **First task.** Which task should the first handoff form describe?
+- **First task.** Which task should the first handoff form describe? Minimum before you can count step 5 of section 3 (the handoff form) as done: the first task's handoff fields 目标 (goal), 本次任务范围 (scope), 允许改动的文件 (files allowed), 不许做的 (out of scope) and 验收标准 (acceptance criteria) are complete. If the user cannot answer some of them now, mark them `TODO (ask the user)` and tell the user the commander will ask for them before dispatching.
+- **Project with no code yet.** If the project directory has no code, ASK whether the first task may create the project skeleton, and in which directories. The answer fills 允许改动的文件 (files allowed) for the first task.
 
 Show the user the full list of files you will create or change, and for each one whether you will create it or append to it. Wait for confirmation.
 
@@ -74,7 +75,7 @@ Show the user the full list of files you will create or change, and for each one
    <!-- ai-workflows: commander rules (end) -->
    ```
 
-   For path (a) (`CLAUDE.md`), also add one line inside the markers, as the guide asks: "Dispatch all work to Codex through the bridge." (Chinese: "派活一律通过 bridge 交给 Codex.")
+   For path (a) (`CLAUDE.md`), also add one line inside the markers, as the guide asks, naming the real server. Read the bridge's actual MCP server name `<name>` from `claude mcp list` (the entry whose command ends in `claude-codex-bridge/dist/index.js`) and write, for example: "Dispatch all work to Codex through the `codex_execute` tool of the MCP server `<name>` (use `codex_analyze` for read-only analysis)." Chinese: "派活一律通过 MCP 服务 `<name>` 的 `codex_execute` 交给 Codex (只读分析用 `codex_analyze`)."
 
 3. **Worker block into the worker's rules file**, with the same kind of markers (`ai-workflows: worker rules (begin)` / `(end)`). For path (a) this is `AGENTS.md`.
 
@@ -86,7 +87,7 @@ Show the user the full list of files you will create or change, and for each one
 
 5. **Create `docs/handoff.md`** from the blank form in the handoff template (the part under its blank-template heading, not the filled example), and fill it in for the first task the user chose. Every field must come from the user or from `docs/plan.md`; mark unknowns as `TODO (ask the user)`. This file must exist before the first commander session, because the commander rules start by reading it.
 
-6. **Review request template.** Do not create a file for it. Tell the user it is used at the end of each stage, and give them the raw URL. If they prefer a local copy, ASK where to put it (for example `docs/review-request.md`).
+6. **Review request template.** Do not create a file for it. Tell the user it is used at the end of each stage, and give them the raw URL. Remind them at the same time: send the reviewer only the minimal diff, strip secrets and real user data, and first confirm the reviewer service is allowed to receive the project's code. If they prefer a local copy, ASK where to put it (for example `docs/review-request.md`).
 
 7. If a file already existed and the user chose merge, append the marked section at the end and leave every existing line unchanged.
 
@@ -97,8 +98,8 @@ Show the user the full list of files you will create or change, and for each one
 | 1 | Search each rules file for the markers, for example `grep -n "ai-workflows:" CLAUDE.md AGENTS.md` | The commander markers appear only in the commander's file, the worker markers only in the worker's file (or both in one shared file, if that was the setup) |
 | 2 | Check the worker's file does not contain the commander block, for example `grep -nE "^# (Commander Rules|总指挥规则)" AGENTS.md` when Codex is the worker | No match. The worker block mentions the commander rules in its first sentence, which is fine; a match on the heading line means the commander block was copied there |
 | 3 | `ls docs/plan.md docs/handoff.md` | Both exist, and neither contains the fictional example app from the templates |
-| 4 (end-to-end) | Ask the user to start a NEW session of the commander tool in the project and send: "Read docs/plan.md and docs/handoff.md and restate the current state in 3 sentences." | It restates the current stage, the next task and the rejected approaches correctly, and does not start coding or dispatching before the user confirms |
-| 5 (optional) | In a new worker session, ask: "Which role do your project rules assign to you?" | It answers that it is the worker and follows the handoff form |
+| 4 (end-to-end) | Start a NEW session of the commander tool in the project and send: "Read docs/plan.md and docs/handoff.md and restate the current state in 3 sentences." If the commander is Claude Code, you can run this yourself non-interactively from the project root: `claude -p "Read docs/plan.md and docs/handoff.md and restate the current state in 3 sentences. Do not change any files."`. For other tools, ask the user to do it | It restates the current stage, the next task and the rejected approaches correctly, and does not start coding or dispatching before the user confirms |
+| 5 (optional, worker role) | In a new worker session, ask: "Which role do your project rules assign to you? Answer in one sentence and do not change any files." If the worker is Codex, you can run it non-interactively from the project root: `codex exec -s read-only "Which role do your project rules assign to you? Answer in one sentence and do not change any files." < /dev/null` | It answers that it is the worker and follows the handoff form |
 
 ## 5. Troubleshooting
 
@@ -110,6 +111,7 @@ Show the user the full list of files you will create or change, and for each one
 | The commander stops at the start saying the handoff file is missing | `docs/handoff.md` was not created | Create it from the blank handoff form and fill in the first task |
 | The AI redoes an approach the user already rejected | It is not written under "Rejected approaches" in `docs/plan.md` | Add it with the reason; the rules forbid re-introducing rejected approaches |
 | The worker changes files outside the task | The handoff form has no "files allowed" / "out of scope" list, or the task is too large | Fill those fields and split the task smaller |
+| A role answer looks wrong even though the project rules files are correct | User-level instruction files (global rules that the tool loads for every project, for example a user-level `CLAUDE.md` or `AGENTS.md` in the tool's own config folder) also load and can add to or override the project rules | ASK the user to check their user-level instruction files for conflicting role or workflow rules; do not edit them yourself |
 | The reviewer edits code | The reviewer has write access | Set the reviewer tool to read-only if it supports it; otherwise send only the diff and state "find problems only, do not edit" |
 
 ## 6. Safety rules for the assistant
