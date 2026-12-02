@@ -1,0 +1,38 @@
+# Claude Code 当总指挥, Codex 干活
+
+视频里的搭法: Claude Code 负责计划, 派活, 验收, 记录; Codex 负责写代码和出图; 每个阶段结束再交给另一个模型只读挑错.
+
+## 需要什么
+
+- Claude Code 和 Codex, 都能在你的电脑上正常使用.
+- 一个让 Claude Code 能把任务交给 Codex 的工具: [claude-codex-bridge](https://github.com/harrison-ming/claude-codex-bridge). 它是一个 MCP 服务, 让 Claude Code 把任务交给 Codex, 并且每个项目保持持续的会话. 安装和配置方法见该仓库的 README.
+
+## 搭建步骤
+
+1. **安装 bridge**: 按 [claude-codex-bridge](https://github.com/harrison-ming/claude-codex-bridge) 的 README 安装, 并确认 Claude Code 里能看到它提供的工具.
+2. **放规则**: 把 [commander-rules.md](../commander-rules.md) 的规则块粘贴进项目根目录的 `CLAUDE.md` (Claude Code 会读取它). 在规则里补一句: "派活一律通过 bridge 交给 Codex".
+3. **放计划文件**: 复制 [plan-template.md](../templates/plan-template.md) 到 `docs/plan.md`, 填上你自己的阶段, 任务和验收标准. 有设计稿就放进项目.
+4. **可选**: 在项目根目录放一份 `AGENTS.md` (Codex 会读取它), 写给执行者的规矩: 只改交接单允许的文件, 不重做已作废方案, 做完报告改了哪些文件和怎么验证.
+5. **开工**: 在 Claude Code 里说 "读 docs/plan.md, 按总指挥规则开始下一个任务". 它会写交接单, 通过 bridge 派给 Codex, 交活后跑测试和过页面, 再更新计划文件.
+
+## 一个任务的完整流程
+
+```
+Claude Code: 读计划 -> 写交接单 -> 通过 bridge 派给 Codex
+Codex:       按交接单改代码 -> 报告改了什么
+Claude Code: 跑测试 -> 在模拟器过页面 -> 对照验收标准
+             不过 -> 退回 Codex
+             通过 -> 更新 docs/plan.md -> 下一个任务
+阶段结束:    把本阶段改动按 review-request.md 交给另一个模型只读审查
+             Claude Code 核实结果 -> 属实的派给 Codex 修 -> 复验
+```
+
+## 出图
+
+Codex 自带出图能力. 需要图标, 宣传图, 原型图时, 让 Claude Code 把要求写进交接单 (用途, 尺寸, 风格, 图上文字, 保存位置), 当作普通任务派给 Codex. Claude Code 负责检查出来的图是否符合要求.
+
+## 小提示
+
+- 连续工作很久时, Claude Code 的上下文会变长. 阶段之间可以开新会话, 新会话先读计划文件和交接单, 规则里已经要求这一点.
+- Codex 的会话按项目保持, 同一个项目的连续任务能接上之前的上下文; 但不要依赖它记住所有事, 交接单里该写的照样写.
+- 挑错这一轮用 Claude Code 和 Codex 以外的模型效果更好, 至少不要让写这段代码的那个模型审自己.
