@@ -6,7 +6,7 @@
 
 | 文件夹 | 一句话说明 |
 |---|---|
-| [`claude-codex-workflow/`](claude-codex-workflow/) | 一个 AI 当总指挥和验收, 一个 AI 干活, 再换一个 AI 挑错. 含总指挥规则, 计划文件, 交接单, 挑错请求模板, 以及国产模型的做法 |
+| [`claude-codex-workflow/`](claude-codex-workflow/) | 一个 AI 负责指挥和验收, 一个 AI 干活, 再换一个 AI 挑错. 含总指挥规则, 计划文件, 交接单, 挑错请求模板, 以及国产模型的做法 |
 
 让 Claude Code 把任务派给 Codex 的工具在单独的仓库: <https://github.com/harrison-ming/claude-codex-bridge>
 
