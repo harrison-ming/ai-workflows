@@ -5,7 +5,7 @@
 ## 需要什么
 
 - Claude Code 和 Codex, 都能在你的电脑上正常使用.
-- 一个让 Claude Code 能把任务交给 Codex 的工具: [claude-codex-bridge](https://github.com/harrison-ming/claude-codex-bridge). 它是一个 MCP 服务, 让 Claude Code 把任务交给 Codex, 并且每个项目保持持续的会话. 安装和配置方法见该仓库的 README.
+- 一个让 Claude Code 能把任务交给 Codex 的工具: [claude-codex-bridge](https://github.com/harrison-ming/claude-codex-bridge). 它是一个 MCP 服务, 让 Claude Code 把任务交给 Codex, 并且每个项目保持持续的会话. 安装方法见下面第 1 步.
 
 ## 搭建步骤
 

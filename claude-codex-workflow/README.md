@@ -8,7 +8,7 @@
 
 | 文件 | 用途 |
 |---|---|
-| [commander-rules.md](commander-rules.md) | 总指挥规则, 可直接粘贴进规则文件 (中英两版) |
+| [commander-rules.md](commander-rules.md) | 总指挥规则和执行者规则, 可直接粘贴进规则文件 (中英两版) |
 | [templates/plan-template.md](templates/plan-template.md) | 计划文件模板: 阶段, 小任务, 验收标准, 已确定的, 已作废的方案及原因, 进度日志 |
 | [templates/handoff-form.md](templates/handoff-form.md) | 交接单模板: 每次派活或新开对话前先填 |
 | [templates/review-request.md](templates/review-request.md) | 挑错请求模板: 发给只读审核模型 |
@@ -39,7 +39,7 @@
 ## 第二招: 做完一步验收一步
 
 - 干活的交活以后, 总指挥先跑测试, 再在模拟器里把相关页面过一遍. 没问题才派下一个任务.
-- 每做完一个阶段, 总指挥把进度回写到计划文件: 打勾, 记下做了哪些决定, 哪些方案被否了.
+- 每做完一个任务或阶段, 总指挥把进度回写到计划文件: 打勾, 记下做了哪些决定, 哪些方案被否了.
 - 这一步特别关键. 连续干十几个小时以后, 谁都记不清前面发生过什么. 只要计划文件还在, 新一轮对话打开一看, 就知道做到哪, 下一步做什么.
 
 ## 第三招: 每个阶段专门一轮挑错

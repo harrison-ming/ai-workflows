@@ -49,7 +49,7 @@ All checks are read-only.
 | Current directory is the user's project root | `pwd` (on Windows PowerShell: `Get-Location`), then ASK the user to confirm | The user confirms this is the project root | Ask the user for the right directory and work there |
 | Git repository (recommended) | `git rev-parse --show-toplevel` | Prints the same directory as above | Not required. Recommend git so the user can review and undo changes; do not run `git init` unless the user asks |
 | Existing files | `ls CLAUDE.md AGENTS.md docs/plan.md docs/handoff.md` (on Windows PowerShell: `Test-Path` for each) | Shows which of these already exist. "No such file" errors for missing ones are normal | Missing files are fine; they will be created |
-| For path (a) only: bridge installed | `claude mcp list` (note: it briefly starts each configured server to health-check it) | An entry whose command ends in `claude-codex-bridge/dist/index.js` is listed as connected. The server name may be anything; match on the path and note the name for section 3. A project-scoped entry may show "Pending approval" until the user starts `claude` in the project and accepts it | Install the bridge first via its `AI-INSTALL.md` |
+| For path (a) only: bridge installed | `claude mcp list` (note: it briefly starts each configured server to health-check it) | An entry whose command ends in `claude-codex-bridge/dist/index.js` (or `claude-codex-bridge\dist\index.js` on Windows) is listed as connected. The server name may be anything; match on the path and note the name for section 3. A project-scoped entry may show "Pending approval" until the user starts `claude` in the project and accepts it | Install the bridge first via its `AI-INSTALL.md` |
 
 ## 2. ASK the user before changing anything
 
@@ -75,7 +75,7 @@ Show the user the full list of files you will create or change, and for each one
    <!-- ai-workflows: commander rules (end) -->
    ```
 
-   For path (a) (`CLAUDE.md`), also add one line inside the markers, as the guide asks, naming the real server. Read the bridge's actual MCP server name `<name>` from `claude mcp list` (the entry whose command ends in `claude-codex-bridge/dist/index.js`) and write, for example: "Dispatch all work to Codex through the `codex_execute` tool of the MCP server `<name>` (use `codex_analyze` for read-only analysis)." Chinese: "派活一律通过 MCP 服务 `<name>` 的 `codex_execute` 交给 Codex (只读分析用 `codex_analyze`)."
+   For path (a) (`CLAUDE.md`), also add one line inside the markers, as the guide asks, naming the real server. Read the bridge's actual MCP server name `<name>` from `claude mcp list` (the entry whose command ends in `claude-codex-bridge/dist/index.js`, or `claude-codex-bridge\dist\index.js` on Windows) and write, for example: "Dispatch all work to Codex through the `codex_execute` tool of the MCP server `<name>` (use `codex_analyze` for read-only analysis)." Chinese: "派活一律通过 MCP 服务 `<name>` 的 `codex_execute` 交给 Codex (只读分析用 `codex_analyze`)."
 
 3. **Worker block into the worker's rules file**, with the same kind of markers (`ai-workflows: worker rules (begin)` / `(end)`). For path (a) this is `AGENTS.md`.
 
@@ -118,7 +118,7 @@ Show the user the full list of files you will create or change, and for each one
 
 - Do not commit, push or publish anything on the user's behalf.
 - Do not read, print or move the user's credentials, tokens or API keys.
-- Do not change global configuration unless the user chose global scope in step 2. Write rules into project files, not into the user's global rules files, unless the user explicitly asks.
+- Do not change global configuration. Write rules into project files, not into the user's global rules files, unless the user explicitly asks.
 - Do not delete or overwrite existing user files without explicit confirmation. Only append marked sections.
 - Do not invent project facts in `docs/plan.md` or `docs/handoff.md`; ask the user or leave `TODO (ask the user)`.
 - Before sending code to an external reviewer (especially a web chat), remind the user to confirm that service may receive the project's code, to send only the necessary diff, and to remove secrets and real user data.
